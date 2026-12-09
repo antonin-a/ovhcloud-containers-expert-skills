@@ -189,7 +189,7 @@ The assistant responds in the same language as the question (French, English, et
 
 All content is sourced exclusively from publicly available documentation:
 
-- [OVHcloud Docs GitHub repo](https://github.com/ovh/docs) (official documentation)
+- [OVHcloud documentation](https://docs.ovhcloud.com) and its [GitHub repo](https://github.com/ovh/ovhcloud-docs) (official documentation)
 - [OVHcloud Public Cloud Roadmap](https://github.com/ovh/public-cloud-roadmap) (public feature requests)
 - [OVHcloud product pages](https://www.ovhcloud.com/en/public-cloud/) (pricing and plans)
 

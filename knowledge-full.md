@@ -14,7 +14,7 @@
 
 # OVHcloud Managed Kubernetes (MKS) — Architecture Overview
 
-Source: [Understanding MKS architecture](https://help.ovhcloud.com/csm/en-gb-public-cloud-kubernetes-understanding-mks-architecture?id=kb_article_view)
+Source: [Understanding MKS architecture](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-kubernetes/understanding-mks-architecture)
 
 ## Overview
 
@@ -42,14 +42,14 @@ The control plane includes:
 
 | Feature | Free Plan | Standard Plan |
 |---------|-----------|---------------|
-| Control Plane | Managed, single-zone | Managed, cross-AZ resilient |
-| Availability | 99.5% SLO | 99.99% SLA (at GA) |
-| etcd storage | Shared, up to 400MB | Dedicated, up to 8GB, across 3 AZs |
+| Control Plane | Managed, single-zone | Managed, cross-AZ resilient in 3-AZ regions |
+| Availability | 99.5% SLO (no service credit) | 99.9% SLA in 1-AZ regions, 99.99% SLA in 3-AZ regions |
+| etcd storage | Shared, up to 400MB | Dedicated, up to 8GB (across 3 AZs in 3-AZ regions) |
 | Max cluster size | 100 nodes | 500 nodes |
-| Regional availability | Single-zone | 3 Availability Zones |
+| Regional availability | Single-zone regions | 1-AZ and 3-AZ regions |
 | CNI | Canal (Flannel + Calico) | Cilium (eBPF) |
 
-Free plan: ~43 min downtime/month max. Standard plan: ~4 min/month max.
+SLA figures and service credits are defined in the Public Cloud special conditions (see the plans section).
 
 ## Worker Nodes
 
@@ -209,201 +209,136 @@ PVCs provisioned in a given zone are only accessible from nodes in that same zon
 ## URL patterns
 
 **Official documentation (for source links in answers):**
-- FR: `https://help.ovhcloud.com/csm/fr-<full_slug>?id=kb_article_view`
-- EN: `https://help.ovhcloud.com/csm/en-gb-<full_slug>?id=kb_article_view`
+- `https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-kubernetes/<slug>` (replace `/en/` with `/fr/`, `/de/`, `/es/`, `/it/`, `/pl/` or `/pt/` to match the user's language)
 
-**Raw content fetch (for reading guide content via WebFetch):**
-- `https://raw.githubusercontent.com/ovh/docs/develop/pages/public_cloud/containers_orchestration/managed_kubernetes/<dir>/guide.en-gb.md`
+**Content fetch (for reading a guide as Markdown):**
+- `https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-kubernetes/<slug>.md`
+- Source file: `https://raw.githubusercontent.com/ovh/ovhcloud-docs/develop/docs/en/guides/public-cloud/containers-orchestration/managed-kubernetes/<slug>.mdx`
 
----
-
-## Key Concepts
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Understanding MKS architecture | `understanding-mks-architecture` | `public-cloud-kubernetes-understanding-mks-architecture` | Control plane, worker nodes, networking, storage |
-| Known limits | `known-limits` | `public-cloud-kubernetes-known-limits` | Max nodes, pods, etcd, ports, security groups |
-| Choosing the right plan: Free or Standard | `mks_plans` | `public-cloud-kubernetes-mks-plans` | Plan comparison |
-| Responsibility model | `responsibility-model` | `public-cloud-kubernetes-responsibility-model` | RACI matrix |
-| Datacenters, nodes and storage flavors | `datacenters-nodes-storage-flavors` | `public-cloud-kubernetes-datacenters-nodes-storage-flavors` | Regional availability, flavors |
-| EOS/EOL policies | `eos-eol-policies` | `public-cloud-kubernetes-eos-eol-policies` | End-of-life policies |
-| Software versions & reserved resources | `software-versions-reserved-resources` | `public-cloud-kubernetes-plugins-software-versions-reserved-resources` | CNI, CRI, CSI versions |
-| Features and roadmap | `available-upcoming-features` | `public-cloud-kubernetes-available-upcoming-features` | Available and upcoming features |
-| Exposed APIs & feature gates | `exposed-apis` | `public-cloud-kubernetes-exposed-apis-feature-gates` | API configuration |
-| Recommended external resources | `recommended-external-resources` | `public-cloud-kubernetes-recommended-external-resources` | Learning resources |
-| Managed Kubernetes objects | `managed-kubernetes-objects` | `public-cloud-kubernetes-objects` | Services, deployments, pods |
-
-## Getting Started
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Creating a cluster | `creating-a-cluster` | `public-cloud-kubernetes-create-cluster` | Control Panel, Terraform, Pulumi, CDK |
-| Deploying Hello World | `deploying-hello-world` | `public-cloud-kubernetes-deploy-hello-world` | Quickstart guide |
-| Configuring kubectl | `configuring-kubectl-on-an-ovh-managed-kubernetes-cluster` | `public-cloud-kubernetes-configure-kubectl` | Kubeconfig setup |
-| Installing Helm | `installing-helm` | `public-cloud-kubernetes-install-helm` | Helm package manager |
-| Installing Kubernetes Dashboard | `installing-kubernetes-dashboard` | `public-cloud-kubernetes-install-kubernetes-dashboard` | Dashboard setup |
-| Deploying an application | `deploying-an-application` | `public-cloud-kubernetes-deploy-application` | General deployment guide |
-
-## Node & Node Pool Management
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Managing nodes and node pools | `managing-nodes` | `public-cloud-kubernetes-managing-nodes` | Control Panel, API, NodePools CRD |
-| Label and node affinity | `label-nodeaffinity-node-pools` | `public-cloud-kubernetes-label-nodeaffinity-node-pools` | Workload placement |
-| Adding labels & taints on node pool | `automatically-label-taint-node-pool` | `public-cloud-kubernetes-automatically-label-taint-node-pool` | Node pool template |
-| Taint, cordon and drain | `taint-drain-node-pools` | `public-cloud-kubernetes-taint-drain-node-pools` | Node maintenance |
-| Configuring cluster autoscaler | `configuring-cluster-autoscaler` | `public-cloud-kubernetes-configure-cluster-autoscaler` | Autoscaler setup |
-| Using cluster autoscaler | `using-cluster-autoscaler` | `public-cloud-kubernetes-using-cluster-autoscaler` | Dynamic resizing |
-| Cluster autoscaler example | `cluster-autoscaler-example` | `public-cloud-kubernetes-cluster-autoscaler-example` | Practical example |
-
-## Storage & Persistence
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Persistent Volumes | `setting-up-a-persistent-volume` | `public-cloud-kubernetes-set-up-persistent-volume` | PV setup |
-| Resizing PVs | `resizing-persistent-volumes` | `public-cloud-kubernetes-resize-persistent-volumes` | PV expansion |
-| PV permission errors | `fix-persistent-volumes-permissions` | `public-cloud-kubernetes-persistentvolumes-permission-errors` | Fix non-root container issues |
-| Backup/restore PV with snapshots | `backup-restore-pv-volume-snapshot` | `public-cloud-kubernetes-backup-restore-pv-volume-snapshot` | Volume snapshots |
-| Multi-attach PV: Cloud Disk Array | `configuring-multi-attach-persistent-volumes-with-ovh-cloud-disk-array` | `public-cloud-kubernetes-configure-multi-attach-persistent-volumes-cloud-disk-array` | CephFS |
-| Multi-attach PV: Enterprise File Storage | `configuring-multi-attach-persistent-volumes-with-ovh-efs` | `public-cloud-kubernetes-configure-multi-attach-persistent-volumes-enterprise-file-storage` | NFS/EFS |
-| Multi-attach PV: NAS-HA | `configuring-multi-attach-persistent-volumes-with-ovh-nas-ha` | `public-cloud-kubernetes-configure-multi-attach-persistent-volumes-nas-ha` | NFS/NAS-HA |
-| Formatting NVMe disks | `formating-nvme-disks-on-iops-nodes` | `public-cloud-kubernetes-formating-nvme-disk-iops-nodes` | IOPS nodes |
-
-## Networking & Load Balancing
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Using vRack Private Network | `using-vrack` | `public-cloud-kubernetes-using-vrack` | vRack integration |
-| vRack between private networks | `using-vrack-between-private-networks` | `public-cloud-kubernetes-using-vrack-between-private-networks` | Multi-network |
-| vRack example: private networks | `vrack-example-between-private-networks` | `public-cloud-kubernetes-vrack-example-between-private-networks` | Practical example |
-| vRack example: K8s and PCI | `vrack-example-k8s-and-pci` | `public-cloud-kubernetes-vrack-example-k8s-pci` | K8s + PCI instances |
-| Custom gateway | `vrack-k8s-custom-gateway` | `public-cloud-kubernetes-vrack-custom-gateway` | Custom gateway |
-| Expose apps using Load Balancer | `expose_your_applications_using_a_load_balancer` | `public-cloud-kubernetes-expose-applications-using-load-balancer` | Octavia LB |
-| Expose app on MKS | `using-lb` | `public-cloud-kubernetes-using-lb` | Basic LB exposure |
-| Source IP behind LB | `getting-source-ip-behind-loadbalancer` | `public-cloud-kubernetes-getting-source-ip-behind-loadbalancer` | Source IP preservation |
-| Migrate IOLB to Octavia | `migrate-loadbalancer-iolb-to-octavia` | `public-cloud-kubernetes-migrate-iolb-to-public-cloud-loadbalancer` | LB migration |
-| Add IP restrictions | `add-ip-restrictions` | `public-cloud-kubernetes-add-ip-restrictions` | API server allowlist |
-
-## Ingress & Traffic Management
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Installing Nginx Ingress | `installing-nginx-ingress` | `public-cloud-kubernetes-install-nginx-ingress` | Nginx Ingress Controller |
-| Securing Nginx with cert-manager | `securing-nginx-ingress-cert-manager` | `public-cloud-kubernetes-secure-nginx-ingress-cert-manager` | HTTPS/TLS |
-| Sticky sessions (Nginx) | `sticky-session-nginx-ingress` | `public-cloud-kubernetes-sticky-session-nginx-ingress` | Session affinity |
-| Installing cert-manager | `installing-cert-manager` | `public-cloud-kubernetes-install-cert-manager` | Certificate automation |
-| Traffic management with Istio | `traffic-management-with-istio` | `public-cloud-kubernetes-traffic-management-istio` | Istio traffic |
-| Installing Istio | `installing-istio` | `public-cloud-kubernetes-install-istio` | Service mesh |
-
-## Security & Access Control
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| RBAC and custom kubeconfig | `rbac-custom-kubeconfig-limited-access` | `public-cloud-kubernetes-rbac-custom-kubeconfig-limited-access` | RBAC setup |
-| Configuring OIDC provider | `configuring-oidc-provider-config` | `public-cloud-kubernetes-configure-oidc-provider` | OIDC auth |
-| Installing Keycloak | `installing-keycloak` | `public-cloud-kubernetes-install-keycloak` | Keycloak OIDC |
-| Encrypt secrets with Kubeseal | `encrypt-secret-with-kubeseal` | `public-cloud-kubernetes-encrypt-secret-sealed-secrets-kubeseal` | Sealed Secrets |
-| Runtime security with Falco | `runtime-security-falco` | `public-cloud-kubernetes-runtime-security-falco` | Threat detection |
-
-## Cluster Configuration & Customization
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| API server flags | `apiserver-flags-configuration` | `public-cloud-kubernetes-apiserver-flags-configuration` | API server config |
-| Sysctl parameters | `configuring-sysctl-parameters-on-nodes` | `public-cloud-kubernetes-adapt-inotify-parameters-deployments` | Inotify params |
-| Customizing CoreDNS | `customizing-coredns` | `public-cloud-kubernetes-customizing-coredns` | CoreDNS config |
-| Customizing Cilium | `customizing-cilium` | `public-cloud-kubernetes-customizing-cilium` | Cilium config |
-| Customizing Kube-proxy | `customizing-kubeproxy` | `public-cloud-kubernetes-customizing-kubeproxy` | Kube-proxy config |
-| Changing security update policy | `change-security-update` | `public-cloud-kubernetes-change-security-update` | Security updates |
-| Resetting a cluster | `resetting-a-cluster` | `public-cloud-kubernetes-reset-cluster` | Cluster reset |
-| Upgrading Kubernetes version | `upgrading-kubernetes-version` | `public-cloud-kubernetes-upgrading-version` | Version upgrade |
-
-## Backup & Disaster Recovery
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Backup with Velero | `backing-up-cluster-with-velero` | `public-cloud-kubernetes-backing-up-cluster-velero` | Velero backup |
-| Backup PVs with Stash | `backing-up-volumes-using-stash` | `public-cloud-kubernetes-backing-up-volumes-stash` | Stash backup |
-| Backup with TrilioVault | `backup-and-restore-cluster-namespace-and-applications-with-trilio` | `public-cloud-kubernetes-backup-restore-cluster-trilio` | TrilioVault |
-| Backup with CloudCasa | `backup-and-restore-cluster-using-cloudcasa` | `public-cloud-kubernetes-backup-restore-cluster-cloudcasa` | CloudCasa |
-
-## Monitoring & Observability
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Prometheus and Grafana | `monitoring-apps-grafana-prometheus` | `public-cloud-kubernetes-monitoring-apps-prometheus-grafana` | Monitoring stack |
-| Monitoring GPU apps | `monitoring-gpu-application` | `public-cloud-kubernetes-monitoring-gpu-application` | GPU monitoring |
-| Monitoring PCI instances | `monitoring-pci-instances-prometheus` | `public-cloud-kubernetes-monitoring-instances-prometheus-grafana` | PCI metrics |
-| Audit logs forwarding | `forwarding-audit-logs-to-logs-data-platform` | `public-cloud-kubernetes-forwarding-audit-logs` | LDP integration |
-| Tracing with Jaeger | `tracing-jaeger` | `public-cloud-kubernetes-tracing-jaeger` | Distributed tracing |
-
-## Specialized Deployments
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| GPU applications | `deploying-gpu-application` | `public-cloud-kubernetes-deploy-gpu-application` | GPU workloads |
-| Agones | `installing-agones` | `public-cloud-kubernetes-install-agones` | Game servers |
-| Knative | `installing-knative` | `public-cloud-kubernetes-install-knative` | Serverless |
-| OpenFaaS | `installing-openfaas` | `public-cloud-kubernetes-install-openfaas` | Serverless |
-| Jenkins | `installing-jenkins` | `public-cloud-kubernetes-install-jenkins` | CI/CD |
-| Artifactory | `installing-artifactory` | `public-cloud-kubernetes-install-artifactory` | Artifact repo |
-| WordPress | `installing-wordpress` | `public-cloud-kubernetes-install-wordpress` | CMS deployment |
-| Apache Pulsar | `installing-pulsar-with-streamnative` | `public-cloud-kubernetes-installing-pulsar` | Streaming |
-
-## Kubernetes Operators
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Go Operator | `installing-go-operator` | `public-cloud-kubernetes-deploy-go-operator` | Go-based operator |
-| Helm Operator | `installing-helm-operator` | `public-cloud-kubernetes-deploy-helm-operator` | Helm-based operator |
-
-## Policy & Security Scanning
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Kyverno | `installing-kyverno` | `public-cloud-kubernetes-install-kyverno` | Policy management |
-| Popeye | `installing-popeye` | `public-cloud-kubernetes-install-popeye` | Cluster sanitization |
-| Trivy | `installing-trivy` | `public-cloud-kubernetes-install-trivy` | Vulnerability scanning |
-
-## CI/CD
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Codefresh | `using-codefresh` | `public-cloud-kubernetes-using-codefresh` | CI/CD integration |
-
-## Migration
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Migration to OVHcloud | `migration-to-ovhcloud` | `public-cloud-kubernetes-migration-to-ovhcloud` | From other providers |
-| Free to Standard migration | `migration-from-free-to-standard` | `public-cloud-kubernetes-migration-from-free-to-standard` | Plan migration |
-
-## Troubleshooting
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| ETCD quotas & troubleshooting | `etcd-quota-error` | `public-cloud-kubernetes-etcd-quota-error` | etcd quota errors |
-| PV permission errors | `fix-persistent-volumes-permissions` | `public-cloud-kubernetes-persistentvolumes-permission-errors` | PV permissions |
+Guides list generated from [github.com/ovh/ovhcloud-docs](https://github.com/ovh/ovhcloud-docs) (branch `develop`, commit `cff2e2fe7`). The live list of every guide is `https://docs.ovhcloud.com/en/llms.txt`.
 
 ---
+
+## Guides
+
+| Guide | Slug | Description |
+|-------|------|-------------|
+| Adapt your Inotify parameters for your Managed Kubernetes Service deployments | `adapt-inotify-parameters-deployments` | Adapt your Inotify parameters for your deployments which need specific Inotify parameters |
+| Add IP restrictions on an OVHcloud Managed Kubernetes cluster | `add-ip-restrictions` | Find out how to add IP restrictions/manage access to the API server of an OVHcloud Managed Kubernetes cluster |
+| Configuring the API server flags on an OVHcloud Managed Kubernetes cluster | `apiserver-flags-configuration` | Find out how to configure the managed components of your Kubernetes: CoreDNS, IPVS, and even API server admission plugins on an OVHcloud Managed Kubernetes cluster |
+| Managing labels and taints on Nodes and Node Pools | `automatically-label-taint-node-pool` | Find out how to add labels, annotations and taints via Node Pool templates, and target Nodes in a Node Pool with kubectl on OVHcloud Managed Kubernetes Service |
+| OVHcloud Managed Kubernetes - Features and roadmap | `available-upcoming-features` | Find out how to review the latest product and feature updates for OVHcloud Managed Kubernetes and other Cloud services |
+| Backing-up an OVHcloud Managed Kubernetes cluster using Velero | `backing-up-cluster-velero` | Find out how to back-up an OVHcloud Managed Kubernetes cluster using Velero, including Persistent Volumes |
+| Backing-up Persistent Volumes using Stash | `backing-up-volumes-stash` | Backing-up Persistent Volumes using Stash |
+| Backing-up an OVHcloud Managed Kubernetes cluster using CloudCasa | `backup-restore-cluster-cloudcasa` | Find out how to back-up an OVHcloud Managed Kubernetes cluster using CloudCasa |
+| Backup and Restore OVHcloud Managed Kubernetes Cluster, Namespace and Applications using TrilioVault for Kubernetes | `backup-restore-cluster-trilio` | Backup and Restore Cluster, Namespace and Applications using TVK |
+| Backing up and restoring your Persistent Volume with Volume Snapshots on OVHcloud Managed Kubernetes | `backup-restore-pv-volume-snapshot` | Find out how to back up and restore your Persistent Volume with Volume Snapshots on OVHcloud Managed Kubernetes |
+| Changing the security update policy on an OVHcloud Managed Kubernetes cluster | `change-security-update` | Find out how to change the security update policy on an OVHcloud Managed Kubernetes cluster |
+| Cluster autoscaler example | `cluster-autoscaler-example` |  |
+| Configuring the cluster autoscaler | `configure-cluster-autoscaler` |  |
+| Configuring kubectl on an OVHcloud Managed Kubernetes cluster | `configure-kubectl` | Find out how to retrieve the kubectl configuration file to interact with an OVHcloud Managed Kubernetes cluster. |
+| Configuring multi-attach persistent volumes with OVHcloud Cloud Disk Array | `configure-multi-attach-persistent-volumes-cloud-disk-array` | Find out how to configure a multi-attach persistent volume using OVHcloud Cloud Disk Array |
+| Configuring multi-attach persistent volumes with Enterprise File Storage | `configure-multi-attach-persistent-volumes-enterprise-file-storage` | Find out how to configure a multi-attach persistent volume using our Enterprise File Storage solution |
+| Configuring multi-attach persistent volumes with OVHcloud NAS-HA | `configure-multi-attach-persistent-volumes-nas-ha` | Find out how to configure a multi-attach persistent volume using OVHcloud NAS-HA |
+| Getting started with NFS Subdir External Provisioner and OVHcloud File Storage Service | `configure-nfs-subdir-external-provisioner-file-storage-service` | Find out how to use the NFS Subdir External Provisioner to provision Kubernetes persistent volumes from an OVHcloud File Storage Service NFS share. |
+| Configuring the OIDC provider on an OVHcloud Managed Kubernetes cluster | `configure-oidc-provider` | Find out how to configure the OIDC provider of an OVHcloud Managed Kubernetes cluster |
+| Customising IP allocation on an OVHcloud Managed Kubernetes cluster | `configure-pods-services-ip-allocation-policy` | Find out how to configure the IP allocation policy for your pods and services on an OVHcloud Managed Kubernetes cluster with Standard plan |
+| Creating a cluster | `create-cluster` | Find out how to create a Kubernetes cluster managed by OVHcloud using the OVHcloud Console, API, CLI, Terraform, Pulumi or CDK for Terraform |
+| Customising Cilium on an OVHcloud Managed Kubernetes cluster | `customizing-cilium` | Find out how to customise Cilium on an OVHcloud Managed Kubernetes cluster |
+| Customizing CoreDNS on an OVHcloud Managed Kubernetes cluster | `customizing-coredns` | Find out how to customize CoreDNS on an OVHcloud Managed Kubernetes cluster |
+| Customizing Kube-proxy on an OVHcloud Managed Kubernetes cluster | `customizing-kubeproxy` | Find out how to customize the Kube-proxy configuration on an OVHcloud Managed Kubernetes cluster |
+| Available datacenters, worker nodes and persistent storage flavors | `datacenters-nodes-storage-flavors` |  |
+| Deploying an application | `deploy-application` | Find out how to deploy a \"Hello World\" application on an OVHcloud Managed Kubernetes cluster |
+| Deploying a Kubernetes Operator written in Golang on OVHcloud Managed Kubernetes | `deploy-go-operator` | Learn how to deploy Kubernetes operator written in Golang on OVHcloud Managed Kubernetes and the Operator SDK |
+| Deploying a GPU application on OVHcloud Managed Kubernetes Service | `deploy-gpu-application` | Find out how to deploy a GPU application on OVHcloud Managed Kubernetes |
+| Deploying a Hello World application | `deploy-hello-world` | Find out how to deploy a Hello World application with the OVHcloud Console and the OVHcloud API |
+| Deploying a Kubernetes Operator based on Helm on OVHcloud Managed Kubernetes | `deploy-helm-operator` | Learn how to deploy Kubernetes operator on OVHcloud Managed Kubernetes with Helm and the Operator SDK |
+| Encrypt your Secret for OVHcloud Managed Kubernetes with Sealed Secrets (Kubeseal) | `encrypt-secret-sealed-secrets-kubeseal` | Find out how to encrypt your Kubernetes Secrets in order to store them in Git with Sealed Secrets (Kubeseal) |
+| Managed Kubernetes End-of-Sale, End-of-Service and End-of-Life policies | `eos-eol-policies` |  |
+| ETCD Quotas, usage, troubleshooting and error | `etcd-quota-error` | Find out how to view ETCD quotas, usage and fix errors |
+| Expose your applications using OVHcloud Public Cloud Load Balancer | `expose-applications-using-load-balancer` | How to expose your applications hosted on Managed Kubernetes Service using the OVHcloud Public Cloud Load Balancer |
+| Exposed APIs, Kubernetes configuration and Feature gates | `exposed-apis-feature-gates` |  |
+| Formatting NVMe disks on IOPS nodes | `formating-nvme-disk-iops-nodes` | Find out how to partition and format NVMe disks on OVHcloud Managed Kubernetes IOPS nodes |
+| Managed Kubernetes Service Audit Logs Forwarding | `forwarding-audit-logs` | Find out how to forward Audit logs from an OVHcloud Managed Kubernetes Service cluster to Logs Data Platform |
+| Getting the source IP behind the LoadBalancer | `getting-source-ip-behind-loadbalancer` | Find out how to get the source IP behind the LoadBalancer on OVHcloud Managed Kubernetes |
+| Installing Agones on OVHcloud Managed Kubernetes | `install-agones` | Find out how to install Agones on OVHcloud Managed Kubernetes |
+| Deploying Artifactory on an OVHcloud Managed Kubernetes cluster | `install-artifactory` | Find out how to install JFrog Artifactory on an OVHcloud Managed Kubernetes cluster |
+| Installing cert-manager on OVHcloud Managed Kubernetes | `install-cert-manager` | Find out how to install cert-manager on OVHcloud Managed Kubernetes |
+| Installing and using Helm on OVHcloud Managed Kubernetes | `install-helm` | Find out how to install and use Helm on OVHcloud Managed Kubernetes |
+| Installing Istio on OVHcloud Managed Kubernetes | `install-istio` | Find out how to install Istio service mesh on an OVHcloud Managed Kubernetes cluster, deploy the Bookinfo sample app, and visualise traffic with Kiali |
+| Installing Jenkins on OVHcloud Managed Kubernetes | `install-jenkins` | Find out how to install Jenkins on OVHcloud Managed Kubernetes |
+| Installing Keycloak, an OIDC Provider, on OVHcloud Managed Kubernetes | `install-keycloak` | Secure Your OVHcloud Managed Kubernetes Cluster with Keycloak, an OpenID Connect provider (OIDC) and RBAC. |
+| Run Serverless containers on OVHcloud Managed Kubernetes with Knative | `install-knative` | Find out how to install Knative on OVHcloud Managed Kubernetes and deploy your first serverless containers |
+| Installing the Kubernetes Dashboard on OVHcloud Managed Kubernetes | `install-kubernetes-dashboard` | Find out how to install the Kubernetes Dashboard on your OVHcloud Managed Kubernetes Service |
+| Enforcing policy management on OVHcloud Managed Kubernetes with Kyverno | `install-kyverno` | Find out how to secure your OVHcloud Managed Kubernetes and deploy Kyverno for policy management |
+| How to install OpenFaaS CE on OVHcloud Managed Kubernetes using OpenFaaS | `install-openfaas` | Find out how to install OpenFaaS CE on OVHcloud Managed Kubernetes using OpenFaaS |
+| Sanitize your OVHcloud Managed Kubernetes with Popeye | `install-popeye` | Find out how to sanitize your OVHcloud Managed Kubernetes with Popeye and export the generated report on an OVHcloud Object Storage container |
+| Installing Traefik on OVHcloud Managed Kubernetes | `install-traefik` | Find out how to install Traefik as an Ingress Controller on OVHcloud Managed Kubernetes |
+| Scan for vulnerabilities and misconfigurations of your OVHcloud Managed Kubernetes with Trivy | `install-trivy` | Find out how to scan for vulnerabilities and misconfigurations of your OVHcloud Managed Kubernetes with Trivy |
+| Installing WordPress on OVHcloud Managed Kubernetes | `install-wordpress` | Find out how to install WordPress on OVHcloud Managed Kubernetes |
+| Deploying Apache Pulsar on an OVHcloud Managed Kubernetes cluster | `installing-pulsar` | Explore how to install Apache Pulsar on an OVHcloud Managed Kubernetes cluster |
+| Known limits | `known-limits` | Requirements and limits to respect |
+| Deploy applications to specific Nodes and Nodes Pools | `label-nodeaffinity-node-pools` | Find out how to deploy applications to specific Nodes and Nodes Pools, with labels and NodeAffinity, on OVHcloud Managed Kubernetes |
+| How to manage nodes and node pools on an OVHcloud Managed Kubernetes cluster | `managing-nodes` | Learn how to manage nodes and node pools using the OVHcloud Console, the OVHcloud API, and the NodePools Custom Resource Definition (CRD) |
+| How to migrate from Load Balancer for MKS (IOLB) to Public Cloud Load Balancer (Octavia) | `migrate-iolb-to-public-cloud-loadbalancer` | The purpose of this guide is to help OVHcloud Managed Kubernetes Service (MKS) users to migrate from an existing Load Balancer for Managed Kubernetes to a Public Cloud Load Balancer |
+| Migrating from NGINX Ingress Controller to Traefik on OVHcloud Managed Kubernetes | `migrating-nginx-to-traefik` | Find out how to migrate from NGINX Ingress Controller to Traefik on your OVHcloud MKS cluster with zero downtime |
+| MKS Free to Standard Migration Guide | `migration-from-free-to-standard` | Learn how to migrate your OVHcloud MKS cluster from Free to Standard offer, understand plan differences, and follow best practices for a secure and smooth transition. |
+| Migration Guide – Moving Your Kubernetes cluster to OVHcloud | `migration-to-ovhcloud` | Learn how to effectively migrate your Kubernetes cluster from an external provider to OVHcloud, leveraging its features and flexibility. |
+| Choosing the right OVHcloud Managed Kubernetes Plan: Free or Standard | `mks-plans` | Explore OVHcloud Managed Kubernetes plans: Free and Standard. Discover which plan suits your cloud projects and get started quickly. |
+| Monitoring apps with Prometheus and Grafana on an OVHcloud Managed Kubernetes Service | `monitoring-apps-prometheus-grafana` | Find out how to monitor and visualize metrics with Prometheus and Grafana on an OVHcloud Managed Kubernetes Service |
+| Monitoring GPU usage on OVHcloud Managed Kubernetes Service | `monitoring-gpu-application` | Find out how to expose, visualize and monitor GPU metrics on OVHcloud Managed Kubernetes Service |
+| Collect metrics from Public Cloud instances with Prometheus on an OVHcloud Managed Kubernetes Service | `monitoring-instances-prometheus-grafana` | Find out how to collect metrics from VPS, Public Cloud instances or baremetal servers with Prometheus on an OVHcloud Managed Kubernetes Service |
+| Managed Kubernetes objects (services, deployments, pods, etc.) | `objects` |  |
+| Managed Kubernetes Service (MKS) | `overview` | Deploy, scale, and operate Kubernetes clusters on OVHcloud Managed Kubernetes Service (MKS) - node pools, networking, storage, and upgrades. |
+| Troubleshooting permission errors when enabling persistence | `persistentvolumes-permission-errors` |  |
+| Kubernetes Plugins (CNI, CRI, CSI, etc.) & software versions and reserved resources | `plugins-software-versions-reserved-resources` |  |
+| Using RBAC to handle limited access to an OVHcloud Managed Kubernetes cluster | `rbac-custom-kubeconfig-limited-access` | Find out how to use the power of RBAC to generate customized kubeconfig file with limited access to an OVHcloud Managed Kubernetes cluster |
+| Recommended external resources for Kubernetes | `recommended-external-resources` |  |
+| Resetting an OVHcloud Managed Kubernetes cluster | `reset-cluster` | Find out how to reset an OVHcloud Managed Kubernetes cluster |
+| Resizing Persistent Volumes | `resize-persistent-volumes` | Find out how to resize Persistent Volumes on OVHcloud Managed Kubernetes |
+| Managed Kubernetes - Responsibility model | `responsibility-model` | Shared responsibilities between OVHcloud and the customer |
+| Near real-time threats detection with Falco on OVHcloud Managed Kubernetes | `runtime-security-falco` | Find out how to secure your OVHcloud Managed Kubernetes with Falco, a runtime security tool |
+| Secure a Nginx Ingress with cert-manager on OVHcloud Managed Kubernetes | `secure-nginx-ingress-cert-manager` | Find out how to secure a Nginx Ingress with cert-manager on OVHcloud Managed Kubernetes |
+| Persistent Volumes on OVHcloud Managed Kubernetes Service | `set-up-persistent-volume` | Learn how to create Persistent Volume Claims (PVCs) and Persistent Volumes (PVs), attach a Pod to a PVC, modify the PV reclaim policy, and delete the created objects. |
+| Sticky sessions/Session Affinity based on Nginx Ingress on OVHcloud Managed Kubernetes | `sticky-session-nginx-ingress` | Find out how to set-up and configure sticky sessions/session Affinity based on Nginx Ingress on OVHcloud Managed Kubernetes |
+| Distributed tracing with Jaeger on an OVHcloud Managed Kubernetes Service | `tracing-jaeger` | Find out how to set up distributed tracing on OVHcloud Managed Kubernetes Service with Jaeger. |
+| Traffic management with Istio on OVHcloud Managed Kubernetes | `traffic-management-istio` | Find out how to manage traffic with Istio on OVHcloud Managed Kubernetes |
+| Understanding OVHcloud Managed Kubernetes architecture | `understanding-mks-architecture` | Learn how OVHcloud Managed Kubernetes Service works under the hood: control plane, worker nodes, networking, and storage |
+| Upgrading Kubernetes version on an OVHcloud Managed Kubernetes cluster | `upgrading-version` | Find out how to upgrade the Kubernetes version on an OVHcloud Managed Kubernetes cluster |
+| Dynamically resizing a cluster with the cluster autoscaler | `using-cluster-autoscaler` |  |
+| Using Codefresh with OVHcloud Managed Kubernetes cluster | `using-codefresh` | Find out how to use Codefresh CI/CD with an OVHcloud Managed Kubernetes cluster |
+| Using Floating IPs on Managed Kubernetes Service | `using-floating-ips` | Find out how to enable and manage Floating IPs on worker nodes for Managed Kubernetes Service clusters |
+| Expose your app deployed on an OVHcloud Managed Kubernetes Service | `using-lb` | Find out how to use and expose your app deployed on an OVHcloud Managed Kubernetes Service |
+| Using vRack - Communicating between different private networks | `using-vrack-between-private-networks` |  |
+| Using vRack Private Network | `using-vrack` | Find out how to integrate an OVHcloud Managed Kubernetes cluster into a vRack private network |
+| Using a custom gateway on an OVHcloud Managed Kubernetes cluster | `vrack-custom-gateway` | Find out how to use a custom gateway on OVHcloud Managed Kubernetes, with your own router or firewall (Standard plan) or a vRack gateway (Free plan) |
+| Working with vRack example - Communicating between different private networks | `vrack-example-between-private-networks` |  |
+| Working with vRack example - Managed Kubernetes and Public Cloud instances | `vrack-example-k8s-pci` |  |
+
 
 # OVHcloud Managed Kubernetes (MKS) — Plans & Known Limits
 
 Sources:
-- [Choosing the right plan: Free or Standard](https://help.ovhcloud.com/csm/en-gb-public-cloud-kubernetes-mks-plans?id=kb_article_view)
-- [Known limits](https://help.ovhcloud.com/csm/en-gb-public-cloud-kubernetes-known-limits?id=kb_article_view)
+- [Choosing the right plan: Free or Standard](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-kubernetes/mks-plans)
+- [Known limits](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-kubernetes/known-limits)
 
 ## Plan comparison
 
 | Feature | Free Plan | Standard Plan |
 |---------|-----------|---------------|
-| Control Plane | Managed, single-zone | Managed, cross-AZ resilient |
-| Availability | 99.5% SLO (~43 min downtime/month) | 99.99% SLA at GA (~4 min/month) |
+| Control Plane | Managed, single-zone | Managed, cross-AZ resilient in 3-AZ regions |
+| Availability | 99.5% SLO (no service credit) | 99.9% SLA in 1-AZ regions, 99.99% SLA in 3-AZ regions |
 | etcd | Shared, up to 400MB | Dedicated, up to 8GB |
 | Max cluster size | 100 nodes | 500 nodes |
-| Regional availability | Single-zone | 3 Availability Zones |
+| Regional availability | Single-zone regions | 1-AZ and 3-AZ regions |
 | CNI | Canal (Flannel + Calico) | Cilium (eBPF) |
 | Upgrade strategies | In-place only | In-place + Rolling |
+
+### SLA
+
+- **Free**: 99.5% availability objective (SLO), with no service credit.
+- **Standard**: 99.9% in 1-AZ regions and 99.99% in 3-AZ regions, measured on access to the API server; service credit of 5% per hour of unavailability.
+- The Public Cloud special conditions (Conditions particulières, linked in the footer of ovhcloud.com) prevail over any product page for SLA figures and credits.
 
 ## Known limits
 
@@ -542,7 +477,7 @@ kubectl get order.acme.cert-manager.io -A | wc -l
 
 **Other known causes**: Velero backups, excessive ingress resources, Kyverno reports, Trivy vulnerability reports. Use `kubectl-count` to audit all resources.
 
-Source: [etcd-quota-error](https://help.ovhcloud.com/csm/en-gb-public-cloud-kubernetes-etcd-quota-error?id=kb_article_view)
+Source: [etcd-quota-error](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-kubernetes/etcd-quota-error)
 
 ---
 
@@ -557,7 +492,7 @@ Source: [etcd-quota-error](https://help.ovhcloud.com/csm/en-gb-public-cloud-kube
 2. Apply fixed StorageClass: `kubectl apply -f https://raw.githubusercontent.com/ovh/docs/develop/pages/public_cloud/containers_orchestration/managed_kubernetes/fix-persistent-volumes-permissions/files/fixed-cinder-high-speed-storage-class.yaml`
 3. Delete affected PVCs and PVs, then reinstall the Helm chart
 
-Source: [fix-persistent-volumes-permissions](https://help.ovhcloud.com/csm/en-gb-public-cloud-kubernetes-persistentvolumes-permission-errors?id=kb_article_view)
+Source: [fix-persistent-volumes-permissions](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-kubernetes/persistentvolumes-permission-errors)
 
 ---
 
@@ -585,7 +520,7 @@ Source: [fix-persistent-volumes-permissions](https://help.ovhcloud.com/csm/en-gb
 - For K8s < 1.31: Add annotation `loadbalancer.ovhcloud.com/class: octavia`
 - For migration: Follow the IOLB to Octavia migration guide
 
-Source: [migrate-loadbalancer-iolb-to-octavia](https://help.ovhcloud.com/csm/en-gb-public-cloud-kubernetes-migrate-iolb-to-public-cloud-loadbalancer?id=kb_article_view)
+Source: [migrate-loadbalancer-iolb-to-octavia](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-kubernetes/migrate-iolb-to-public-cloud-loadbalancer)
 
 ---
 
@@ -604,8 +539,8 @@ Source: [migrate-loadbalancer-iolb-to-octavia](https://help.ovhcloud.com/csm/en-
 4. **DNS issues (Free plan)**: Worker nodes cannot use provided subnet DNS nameservers.
 
 Sources:
-- [using-vrack](https://help.ovhcloud.com/csm/en-gb-public-cloud-kubernetes-using-vrack?id=kb_article_view)
-- [vrack-k8s-custom-gateway](https://help.ovhcloud.com/csm/en-gb-public-cloud-kubernetes-vrack-custom-gateway?id=kb_article_view)
+- [using-vrack](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-kubernetes/using-vrack)
+- [vrack-k8s-custom-gateway](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-kubernetes/vrack-custom-gateway)
 
 ---
 
@@ -621,7 +556,7 @@ Sources:
 
 **If upgrade fails**: Contact OVHcloud support. Do not manually manipulate nodes in the Public Cloud panel.
 
-Source: [upgrading-kubernetes-version](https://help.ovhcloud.com/csm/en-gb-public-cloud-kubernetes-upgrading-version?id=kb_article_view)
+Source: [upgrading-kubernetes-version](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-kubernetes/upgrading-version)
 
 ---
 
@@ -639,7 +574,7 @@ Source: [upgrading-kubernetes-version](https://help.ovhcloud.com/csm/en-gb-publi
 - Pods not managed by a controller (standalone pods)
 - System pods preventing node removal
 
-Source: [configuring-cluster-autoscaler](https://help.ovhcloud.com/csm/en-gb-public-cloud-kubernetes-configure-cluster-autoscaler?id=kb_article_view)
+Source: [configuring-cluster-autoscaler](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-kubernetes/configure-cluster-autoscaler)
 
 ---
 
@@ -684,9 +619,9 @@ A **Gateway (OpenStack router)** must be configured on the private network subne
 # OVHcloud Managed Private Registry (MPR) - Architecture Overview
 
 Sources:
-- [Creating a Managed Private Registry](https://help.ovhcloud.com/csm/en-gb-public-cloud-private-registry-create?id=kb_article_view)
-- [MPR FAQ](https://help.ovhcloud.com/csm/en-public-cloud-private-registry-faq?id=kb_article_view&sysparm_article=KB0050360)
-- [Responsibility Model](https://help.ovhcloud.com/csm/en-gb-public-cloud-private-registry-responsibility-model?id=kb_article_view)
+- [Creating a Managed Private Registry](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-private-registry/creation)
+- [MPR FAQ](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-private-registry/managed-private-registry-faq)
+- [Responsibility Model](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-private-registry/responsibility-model)
 
 ## Overview
 
@@ -772,76 +707,42 @@ MPR supports multiple authentication mechanisms:
 
 # OVHcloud Managed Private Registry (MPR) - Documentation Index
 
-## URL Patterns
+## URL patterns
 
 **Official documentation (for source links in answers):**
-- EN: `https://help.ovhcloud.com/csm/en-gb-<full_slug>?id=kb_article_view`
-- FR: `https://help.ovhcloud.com/csm/fr-<full_slug>?id=kb_article_view`
+- `https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-private-registry/<slug>` (replace `/en/` with `/fr/`, `/de/`, `/es/`, `/it/`, `/pl/` or `/pt/` to match the user's language)
 
-**Raw content fetch (for reading guide content via WebFetch):**
-- `https://raw.githubusercontent.com/ovh/docs/develop/pages/public_cloud/containers_orchestration/managed_private_registry/<dir>/guide.en-gb.md`
+**Content fetch (for reading a guide as Markdown):**
+- `https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-private-registry/<slug>.md`
+- Source file: `https://raw.githubusercontent.com/ovh/ovhcloud-docs/develop/docs/en/guides/public-cloud/containers-orchestration/managed-private-registry/<slug>.mdx`
 
----
-
-## Getting Started
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Creating a Managed Private Registry | `creating-a-private-registry` | `public-cloud-private-registry-create` | Create a registry via the OVHcloud Control Panel |
-| Connecting to the Harbor UI | `connecting-to-the-ui` | `public-cloud-private-registry-connect-ui` | Access the Harbor web interface |
-| Managing users and projects | `managing-users-and-projects` | `public-cloud-private-registry-manage-users-projects` | Create projects, add users, assign roles |
-| Creating and using a private image | `creating-and-using-a-private-image` | `public-cloud-private-registry-create-use-image` | Build, tag, push, and pull Docker images |
-
-## Infrastructure as Code
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Creating a registry with Terraform | `creating-a-private-registry-through-terraform` | `public-cloud-private-registry-create-terraform` | Provision MPR using Terraform and OVH provider |
-| Creating a registry with Pulumi | `creating-a-private-registry-with-pulumi` | `public-cloud-private-registry-create-pulumi` | Provision MPR using Pulumi |
-
-## Kubernetes Integration
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Using MPR with Kubernetes | `using-private-registry-with-kubernetes` | `public-cloud-private-registry-use-with-kubernetes` | Create image pull secrets, deploy from private registry |
-| Deploy Helm chart from registry | `deploy-chart-from-registry-in-kubernetes` | `public-cloud-private-registry-deploy-chart-kubernetes` | Install Helm charts stored in MPR to a K8s cluster |
-
-## Helm Charts
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Managing Helm charts | `using-helm-charts` | `public-cloud-private-registry-helm-charts` | Push, pull, install Helm charts via OCI protocol |
-| Migrate from Chartmuseum to OCI | `migrate-helm-charts-from-chartmuseum-to-oci` | `public-cloud-private-registry-migrate-chartmuseum-oci` | Migration tool and OCI workflow for Helm 3.8+ |
-
-## Security
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Vulnerability scanning | `scan-docker-images-vulnerabilities` | `public-cloud-private-registry-scan-vulnerabilities` | Enable Trivy scanner (M/L plans), manual and scheduled scans |
-| IP restrictions | `add-ip-restrictions` | `public-cloud-private-registry-ip-restrictions` | Restrict access by IP on management and registry endpoints |
-| Sign artifacts with Cosign | `sign-artifacts-with-cosign` | `public-cloud-private-registry-cosign` | OCI artifact signing using Sigstore Cosign |
-
-## Authentication
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| OIDC provider authentication | `configure-oidc-provider-authentication` | `public-cloud-private-registry-oidc` | Configure Keycloak, Dex, or Okta as OIDC provider |
-| IAM authentication | `managing-iam-authentication` | `public-cloud-private-registry-iam` | Enable OVHcloud IAM SSO with role-based access |
-
-## Advanced Features
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Proxy cache configuration | `configure-proxy-cache` | `public-cloud-private-registry-proxy-cache` | Mirror and cache images from Docker Hub and other registries |
-
-## Reference
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| FAQ | `managed-private-registry-faq` | `public-cloud-private-registry-faq` | Plans, regions, architecture, Harbor version, billing |
-| Responsibility model | `responsibility-model` | `public-cloud-private-registry-responsibility-model` | RACI matrix for OVHcloud vs. customer responsibilities |
+Guides list generated from [github.com/ovh/ovhcloud-docs](https://github.com/ovh/ovhcloud-docs) (branch `develop`, commit `cff2e2fe7`). The live list of every guide is `https://docs.ovhcloud.com/en/llms.txt`.
 
 ---
+
+## Guides
+
+| Guide | Slug | Description |
+|-------|------|-------------|
+| Adding IP restrictions on an OVHcloud Managed Private Registry | `add-ip-restrictions` | Find out how to add IP restrictions and manage access to the HMI/API & registry of an OVHcloud Managed Private Registry |
+| Configure the authentication via an OIDC provider on an OVHcloud Managed Private Registry | `configure-oidc-provider-authentication` | Find out how to configure the authentication via an OIDC provider on an OVHcloud Managed Private Registry |
+| Configuring Proxy Cache on an OVHcloud Managed Private Registry | `configure-proxy-cache` | Find out how to configure Proxy Cache on an OVHcloud Managed Private Registry |
+| Replicating an OVHcloud Managed Private Registry to another region | `configure-replication` | Find out how to replicate images and artifacts between two OVHcloud Managed Private Registries located in different regions |
+| Connecting to the UI | `connect-to-ui` | Find out how to connect to the Harbor interface to operate your OVHcloud Managed Private Registry |
+| Creating and using a Docker image stored in an OVHcloud Managed Private Registry | `create-private-image` | Find out how to create and use an image stored in an OVHcloud Managed Private Registry |
+| Creating a private registry | `creation` | Create an OVHcloud Managed Private Registry using the OVHcloud Console, OVHcloud CLI, Terraform, or Pulumi |
+| Deploying a Helm chart from your private registry in Kubernetes | `deploy-chart-from-kubernetes-registry` | Find out how to deploy a Helm chart from your OVHcloud Private Registry in a Kubernetes cluster |
+| Managing Helm charts in the OVHcloud Managed Private Registry | `helm-charts` | Find out how to manage Helm charts in the OVHcloud Managed Private Registry |
+| Using Private Registry with OVHcloud Managed Kubernetes | `kubernetes` | Find out how to use images from OVHcloud Managed Private Registry service on OVHcloud Managed Kubernetes clusters |
+| FAQ Managed Private Registry (MPR) | `managed-private-registry-faq` | Answers to the most frequently asked questions about OVHcloud Managed Private Registry (MPR) |
+| Configure access control using OVHcloud IAM on an OVHcloud Managed Private Registry | `managed-private-registry-iam-authentication` | Learn how to enable and manage OVHcloud IAM authentication to control access to your Managed Private Registry (MPR) using centralized identities and roles. |
+| Managing users and projects | `managing-users-projects` | Find out how to manage users and projects in your OVHcloud Managed Private Registry (MPR). |
+| Migrate Helm Charts from Chartmuseum to OCI | `migrate-helm-charts` | Find out how to migrate Helm Charts from Chartmuseum (Harbor < 2.8) to OCI |
+| Managed Private Registry (MPR) | `overview` | Host and manage container images privately on OVHcloud Managed Private Registry (MPR) - Harbor-based registry, projects, robots, and security policies. |
+| Managed Private Registry - Responsibility model | `responsibility-model` | Shared responsibilities between OVHcloud and the customer |
+| Scanning Docker images for vulnerabilities with OVHcloud Managed Private Registry | `scan-docker-images-vulnerabilities` | Find out how to scan Docker images for vulnerabilities with OVHcloud Managed Private Registry |
+| Sign OCI artifacts with Cosign on OVHcloud Managed Private Registry | `sign-artifacts-with-cosign` | Find out how to sign OCI artifacts with Cosign OVHcloud Managed Private Registry |
+
 
 ## OVHcloud API Endpoints (key ones for MPR)
 
@@ -868,8 +769,8 @@ MPR supports multiple authentication mechanisms:
 
 Sources:
 - [OVHcloud Public Cloud Prices](https://us.ovhcloud.com/public-cloud/prices/)
-- [MPR FAQ](https://help.ovhcloud.com/csm/en-public-cloud-private-registry-faq?id=kb_article_view&sysparm_article=KB0050360)
-- [MPR SLA](https://us.ovhcloud.com/legal/sla/managed-private-registry/)
+- [MPR FAQ](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-private-registry/managed-private-registry-faq)
+- Public Cloud special conditions (Conditions particulières, linked in the footer of ovhcloud.com): they prevail for SLA figures
 
 ## Plan Comparison
 
@@ -888,19 +789,19 @@ Sources:
 
 ### Essential Components (Docker Registry API, Harbor Core, Notary)
 
-| Plan | Monthly Availability |
-|------|---------------------|
-| S | 99.90% |
-| M | 99.95% |
-| L | 99.95% |
+| Plan | Monthly Availability (1-AZ regions) | Monthly Availability (3-AZ regions) |
+|------|---------------------|---------------------|
+| S | 99.90% | 99.90% |
+| M | 99.95% | 99.99% |
+| L | 99.95% | 99.99% |
 
 ### Other Harbor Components (Job Service, Trivy/Clair, Harbor UI, Harbor API)
 
-| Plan | Monthly Availability |
-|------|---------------------|
-| S | Not covered by SLA |
-| M | 99.90% |
-| L | 99.90% |
+| Plan | Monthly Availability (1-AZ regions) | Monthly Availability (3-AZ regions) |
+|------|---------------------|---------------------|
+| S | Not covered by SLA | Not covered by SLA |
+| M | 99.90% | 99.99% |
+| L | 99.90% | 99.99% |
 
 ### Data Resilience
 
@@ -1028,11 +929,11 @@ Repository: https://github.com/ovh/public-cloud-roadmap
 # OVHcloud Managed Private Registry (MPR) - Troubleshooting Guide
 
 Sources:
-- [IP Restrictions](https://help.ovhcloud.com/csm/en-gb-public-cloud-private-registry-ip-restrictions?id=kb_article_view)
-- [Vulnerability Scanning](https://help.ovhcloud.com/csm/en-gb-public-cloud-private-registry-scan-vulnerabilities?id=kb_article_view)
-- [Using MPR with Kubernetes](https://help.ovhcloud.com/csm/en-gb-public-cloud-private-registry-use-with-kubernetes?id=kb_article_view)
-- [OIDC Authentication](https://help.ovhcloud.com/csm/en-gb-public-cloud-private-registry-oidc?id=kb_article_view)
-- [IAM Authentication](https://help.ovhcloud.com/csm/en-gb-public-cloud-private-registry-iam?id=kb_article_view)
+- [IP Restrictions](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-private-registry/add-ip-restrictions)
+- [Vulnerability Scanning](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-private-registry/scan-docker-images-vulnerabilities)
+- [Using MPR with Kubernetes](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-private-registry/kubernetes)
+- [OIDC Authentication](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-private-registry/configure-oidc-provider-authentication)
+- [IAM Authentication](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-private-registry/managed-private-registry-iam-authentication)
 
 ---
 
@@ -1219,7 +1120,7 @@ docker run -ti --rm goharbor/chartmuseum2oci \
 
 # OVHcloud Managed Rancher Service (MRS) - Architecture Overview
 
-Source: [Getting Started with MRS](https://help.ovhcloud.com/csm/en-public-cloud-managed-rancher-service-getting-started?id=kb_article_view)
+Source: [Getting Started with MRS](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-rancher-service/getting-started)
 
 ## Overview
 
@@ -1369,78 +1270,45 @@ Projects are groups of Kubernetes namespaces, enabling multi-tenancy and access 
 
 # OVHcloud Managed Rancher Service (MRS) - Documentation Index
 
-## URL Patterns
+## URL patterns
 
 **Official documentation (for source links in answers):**
-- EN: `https://help.ovhcloud.com/csm/en-<full_slug>?id=kb_article_view`
-- EN-GB: `https://help.ovhcloud.com/csm/en-gb-<full_slug>?id=kb_article_view`
+- `https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-rancher-service/<slug>` (replace `/en/` with `/fr/`, `/de/`, `/es/`, `/it/`, `/pl/` or `/pt/` to match the user's language)
 
-**Raw content fetch (for reading guide content via WebFetch):**
-- `https://raw.githubusercontent.com/ovh/docs/develop/pages/public_cloud/containers_orchestration/managed_rancher_service/<dir>/guide.en-gb.md`
+**Content fetch (for reading a guide as Markdown):**
+- `https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-rancher-service/<slug>.md`
+- Source file: `https://raw.githubusercontent.com/ovh/ovhcloud-docs/develop/docs/en/guides/public-cloud/containers-orchestration/managed-rancher-service/<slug>.mdx`
 
----
-
-## Getting Started
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Getting Started with MRS | `getting-started` | `public-cloud-managed-rancher-service-getting-started` | Overview, prerequisites, first steps, plans |
-| Creating, updating and accessing MRS | `create-update-rancher` | `public-cloud-managed-rancher-service-creation` | Service creation, updates, access credentials |
-
-## Cluster Creation
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Creating an MKS cluster in MRS | `creating-mks-kubernetes-cluster` | `public-cloud-managed-rancher-service-creating-mks-kubernetes-cluster` | OVHcloud MKS via hosted provider driver |
-| Creating a K8s cluster with OVHcloud Compute | `creating-kubernetes-pci-compute-instances` | `public-cloud-managed-rancher-service-creating-kubernetes-pci-compute-instances` | RKE2/K3s on OVHcloud Public Cloud instances |
-| Creating a K8s cluster with Custom nodes | `creating-kubernetes-custom-nodes` | `public-cloud-managed-rancher-service-creating-kubernetes-custom-nodes` | RKE2/K3s on bare-metal or VMs via Custom driver |
-| Importing an existing Kubernetes cluster | `import-existing-kubernetes` | `public-cloud-managed-rancher-service-import-existing-kubernetes` | Register any existing K8s cluster into MRS |
-
-## Cluster Management
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Editing cluster configuration | `edit-config-kubernetes-cluster` | `public-cloud-managed-rancher-service-edit-config-kubernetes-cluster` | Modify cluster name, members, node pools, version |
-
-## User & Access Management
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Managing users and projects | `managing-users-and-projects` | `public-cloud-managed-rancher-service-managing-users-and-projects` | User creation, projects, namespaces, RBAC |
-| Managing IAM authentication | `managing-iam-authentication` | `public-cloud-managed-rancher-service-managing-iam-authentication` | OVHcloud IAM SSO, predefined roles, policies |
-
-## Monitoring & Observability
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Deploy monitoring with Prometheus and Grafana | `deploy-monitoring-prometheus-grafana-metrics` | `public-cloud-managed-rancher-service-deploy-monitoring-prometheus-grafana-metrics` | rancher-monitoring operator, dashboards, alerts |
-
-## Backup & Restore
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Backup and restore etcd to S3 | `backup-restore-etcd-s3` | `public-cloud-managed-rancher-service-backup-restore-etcd-s3` | Automated and on-demand etcd snapshots to Object Storage |
-
-## CLI & Tooling
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Using Rancher CLI | `using-rancher-cli` | `public-cloud-managed-rancher-service-using-rancher-cli` | CLI installation, API keys, kubectl via Rancher |
-
-## Lifecycle & Versions
-
-| Guide | Dir | Slug | Description |
-|-------|-----|------|-------------|
-| Supported versions and lifecycle policy | `lifecycle-policy` | `public-cloud-managed-rancher-service-lifecycle-policy` | Version support windows, EoS/EoL dates, MKS compatibility |
+Guides list generated from [github.com/ovh/ovhcloud-docs](https://github.com/ovh/ovhcloud-docs) (branch `develop`, commit `cff2e2fe7`). The live list of every guide is `https://docs.ovhcloud.com/en/llms.txt`.
 
 ---
+
+## Guides
+
+| Guide | Slug | Description |
+|-------|------|-------------|
+| Backing up and restoring a Kubernetes cluster in Managed Rancher Service | `backup-restore-etcd-s3` | Find out how to backup and restore a Kubernetes cluster and configure recurring etcd backups to an OVHcloud Object Storage on a Managed Rancher Service |
+| Creating a Kubernetes cluster based on OVHcloud Public Cloud Compute Instances in MRS | `create-kubernetes-compute-instances` | Find out how to create a Kubernetes cluster based on OVHcloud Public Cloud Compute Instances (PCI) on a Managed Rancher Service |
+| Creating a Kubernetes cluster with existing nodes (Generic) in MRS | `create-kubernetes-custom-nodes` | Find out how to create a RKE2/K3s Kubernetes cluster with existing nodes on a Managed Rancher Service |
+| Creating a Managed Kubernetes Service (MKS) cluster in MRS | `creating-mks` | Find out how to create a Managed Kubernetes Service (MKS) cluster on a Managed Rancher Service |
+| Creating, updating and accessing a Managed Rancher Service | `creation` | Find out how to create, update and use a Managed Rancher Service on OVHcloud |
+| Deploying a monitoring stack (Prometheus & Grafana) in a Kubernetes cluster in MRS | `deploy-monitoring-prometheus-grafana-metrics` | Find out how to deploy monitoring applications (Prometheus & Grafana) in a Kubernetes cluster and display metrics and dashboards on a Managed Rancher Service |
+| Editing the configuration of a Kubernetes cluster in Managed Rancher Service | `edit-kubernetes-cluster` | Find out how to edit the configuration of a Kubernetes cluster on a Managed Rancher Service |
+| Getting Started with Managed Rancher Service | `getting-started` | Find out how to start using Managed Rancher Service on OVHcloud |
+| Importing an existing Kubernetes cluster in MRS | `import-kubernetes` | Find out how to import an existing Kubernetes on a Managed Rancher Service |
+| Managed Rancher Service supported versions and lifecycle policy | `lifecycle-policy` | A complete guide including lifecycle policy, release calendar, and supported versions for OVHcloud Managed Rancher Service |
+| Configure access control using OVHcloud IAM on an OVHcloud Managed Rancher Service | `managed-rancher-service-iam-authentication` | Learn how to enable and manage OVHcloud IAM authentication to control access to your Managed Rancher Service (MRS) using centralized identities and roles |
+| Managing users and projects in Managed Rancher Service | `managing-users-projects` | Find out how to manage users and projects in your OVHcloud Managed Rancher Service |
+| Managed Rancher Service (MRS) | `overview` | Manage Kubernetes clusters from a single pane of glass with OVHcloud Managed Rancher Service (MRS) - installation, cluster import, and operations. |
+| How to use Rancher CLI | `using-rancher-cli` | Find out how to use the Rancher CLI to handle a Managed Rancher Service |
+
 
 # OVHcloud Managed Rancher Service (MRS) - Plans & Known Limits
 
 Sources:
 - [MRS Product Page](https://www.ovhcloud.com/en/public-cloud/managed-rancher-service/)
-- [Getting Started with MRS](https://help.ovhcloud.com/csm/en-public-cloud-managed-rancher-service-getting-started?id=kb_article_view)
-- [MRS Lifecycle Policy](https://help.ovhcloud.com/csm/en-public-cloud-managed-rancher-service-lifecycle-policy?id=kb_article_view)
+- [Getting Started with MRS](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-rancher-service/getting-started)
+- [MRS Lifecycle Policy](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-rancher-service/lifecycle-policy)
 
 ## Plan Comparison
 
@@ -1595,7 +1463,7 @@ Repository: https://github.com/ovh/public-cloud-roadmap
 
 5. **Node registration timeout (Custom driver)**: Verify SSH access to the target machines. Confirm the registration command was executed correctly and network connectivity to the Rancher server URL is available.
 
-Source: [Creating a K8s cluster with OVHcloud Compute](https://help.ovhcloud.com/csm/en-public-cloud-managed-rancher-service-creating-kubernetes-pci-compute-instances?id=kb_article_view)
+Source: [Creating a K8s cluster with OVHcloud Compute](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-rancher-service/create-kubernetes-compute-instances)
 
 ---
 
@@ -1610,7 +1478,7 @@ Source: [Creating a K8s cluster with OVHcloud Compute](https://help.ovhcloud.com
 2. Use the format: `s3.[region].io.cloud.ovh.net` (without scheme prefix)
 3. Ensure the region is typed in lowercase (e.g., `gra` not `GRA`)
 
-Source: [Backup and Restore etcd to S3](https://help.ovhcloud.com/csm/en-public-cloud-managed-rancher-service-backup-restore-etcd-s3?id=kb_article_view)
+Source: [Backup and Restore etcd to S3](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-rancher-service/backup-restore-etcd-s3)
 
 ---
 
@@ -1625,7 +1493,7 @@ Source: [Backup and Restore etcd to S3](https://help.ovhcloud.com/csm/en-public-
 2. Retry the monitoring stack installation after nodes are ready
 3. Alternatively, adjust resource requests in the Helm values during installation
 
-Source: [Deploy monitoring with Prometheus and Grafana](https://help.ovhcloud.com/csm/en-public-cloud-managed-rancher-service-deploy-monitoring-prometheus-grafana-metrics?id=kb_article_view)
+Source: [Deploy monitoring with Prometheus and Grafana](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-rancher-service/deploy-monitoring-prometheus-grafana-metrics)
 
 ---
 
@@ -1640,7 +1508,7 @@ Source: [Deploy monitoring with Prometheus and Grafana](https://help.ovhcloud.co
 2. Do not modify cluster settings, node pools, or network configuration through the OVHcloud Control Panel or API
 3. If drift has already occurred, check the cluster configuration in both Rancher and the OVHcloud Control Panel and reconcile manually if needed
 
-Source: [Creating an MKS cluster in MRS](https://help.ovhcloud.com/csm/en-public-cloud-managed-rancher-service-creating-mks-kubernetes-cluster?id=kb_article_view)
+Source: [Creating an MKS cluster in MRS](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-rancher-service/creating-mks)
 
 ---
 
@@ -1656,7 +1524,7 @@ Source: [Creating an MKS cluster in MRS](https://help.ovhcloud.com/csm/en-public
 
 3. **Admin password regenerated while IAM active**: Regenerating the local admin password while IAM is enabled may prevent root user access via IAM. If this has occurred, contact OVHcloud support.
 
-Source: [Managing IAM Authentication](https://help.ovhcloud.com/csm/en-public-cloud-managed-rancher-service-managing-iam-authentication?id=kb_article_view)
+Source: [Managing IAM Authentication](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-rancher-service/managed-rancher-service-iam-authentication)
 
 ---
 
@@ -1674,7 +1542,7 @@ Source: [Managing IAM Authentication](https://help.ovhcloud.com/csm/en-public-cl
 
 4. **Incompatible Kubernetes version**: Verify the target cluster runs a Kubernetes version supported by the installed Rancher version (see the version compatibility table in the lifecycle policy).
 
-Source: [Import an existing Kubernetes cluster](https://help.ovhcloud.com/csm/en-public-cloud-managed-rancher-service-import-existing-kubernetes?id=kb_article_view)
+Source: [Import an existing Kubernetes cluster](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-rancher-service/import-kubernetes)
 
 ---
 
@@ -1692,7 +1560,7 @@ Source: [Import an existing Kubernetes cluster](https://help.ovhcloud.com/csm/en
 
 4. **Network connectivity**: Ensure the machine running the CLI has network access to the MRS URL.
 
-Source: [Using Rancher CLI](https://help.ovhcloud.com/csm/en-public-cloud-managed-rancher-service-using-rancher-cli?id=kb_article_view)
+Source: [Using Rancher CLI](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-rancher-service/using-rancher-cli)
 
 ---
 
@@ -1707,7 +1575,7 @@ Source: [Using Rancher CLI](https://help.ovhcloud.com/csm/en-public-cloud-manage
 3. Verify the target Rancher version supports your downstream cluster Kubernetes versions (see MKS compatibility table)
 4. If a cluster is stuck after update, use the restore capability to roll back to the pre-upgrade etcd snapshot
 
-Source: [Creating, updating and accessing MRS](https://help.ovhcloud.com/csm/en-public-cloud-managed-rancher-service-creation?id=kb_article_view)
+Source: [Creating, updating and accessing MRS](https://docs.ovhcloud.com/en/guides/public-cloud/containers-orchestration/managed-rancher-service/creation)
 
 ---
 
